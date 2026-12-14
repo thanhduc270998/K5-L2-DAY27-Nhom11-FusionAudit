@@ -41,9 +41,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: `track 4` (tốc độ trung vị 0,36 m/s; độ lệch hình chiếu frame 0: cam01 = 1,6 px, cam03 = 1,3 px, cam05 = 2,9 px — điểm LiDAR, cuboid 3D và ảnh khớp nhau).
+- Xe chạy track: `track 8` (tốc độ trung vị 10,74 m/s; độ lệch hình chiếu frame 0: cam01 = 0,3 px, cam03 = 1,2 px, cam05 = 0,9 px — điểm LiDAR, cuboid 3D và ảnh khớp nhau).
+- Nhân chứng đang bất đồng (nếu có): Không phát hiện bất đồng tại frame 0 của `sequence_01`; cả ba nhân chứng (điểm LiDAR, cuboid 3D, ảnh cam01/cam03/cam05) đồng thuận trong khoảng 0,3–3,4 px.
 
 ## Cá nhân
 
