@@ -1,0 +1,19 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,4,cam03,P3,Moc xe do truoc frame 8 tren cam03 de doi chieu co calib_step f8-19,Xe do track 4 (0.36 m/s) khop anh cam03 (1.2 px); xac nhan cam03 binh thuong truoc frame 8
+sequence_01,8,4,cam03,P5,Xac nhan co calib_step cam03 f8-19 bang xe do tai frame 8,Xe do track 4 nhay lech 19.0 px tren cam03 tu frame 8 (calib_log xoay 0.90 deg); xac nhan co dung
+sequence_01,8,7,cam03,P3,Tach calib vs dong bo tren cam03 f8 bang xe chay track 7 (13.05 m/s),Xe chay track 7 lech 23.6 px cung huong voi xe do (19.0 px); xac nhan loi calibration (SNS)
+sequence_01,10,3,cam01,P3,Xac nhan co size_drift track 3 f10-19 (+25% chieu dai) tren cam01,Chieu dai cuboid tang 4.35 m -> 5.44 m trong khi cum diem LiDAR chi dai 4.35 m (hinh chieu 201 px > det 181 px); xac nhan co dung (LBL)
+sequence_01,15,3,cam05,P3,Kiem tra keo dai size_drift track 3 tai f15 tren goc nhin cam05,Cuboid van dai 5.44 m vuot than xe that 4.35 m (hinh chieu 189 px vs det 169 px); xac nhan loi keo dai f10-19 (LBL)
+sequence_02,10,4,cam03,P3,Kiem tra xac suat xe do tren sequence sach (flags_02 = 0 co) xem nguong co qua long,Xe do track 4 (0.41 m/s) khop anh cam03 (1.5 px) va 388 diem LiDAR; khong co loi bi bo sot
+sequence_02,10,9,cam05,P3,Kiem tra xac suat xe chay tren sequence sach (cam05) de loai tru loi dong bo,Xe chay track 9 (11.09 m/s) khop anh cam05 (2.2 px); xac nhan sequence_02 sach va giu nguyen nguong
+sequence_03,4,3,cam05,P3,Moc xe do tren cam05 f4 trong khoang co moving_only f0-9 de tach calib vs dong bo,Xe do track 3 (0.42 m/s) khop anh cam05 (1.0 px); loai tru loi calibration tren cam05
+sequence_03,4,8,cam05,P3,Xac nhan co moving_only cam05 f0-9 bang xe chay track 8 (10.60 m/s) tai f4,Xe chay track 8 lech 18.6 px tren cam05 trong khi xe do khop 1.0 px; xac nhan loi dong bo thoi gian (SNS/PRC)
+sequence_03,10,8,cam05,P3,Kiem tra loi dong bo cam05 co tiep dien sau frame 9 khong bang track 8 tai f10,Xe chay track 8 lech tang len 47.9 px tai f10 khi tien gan camera (xe do van ~2 px); loi dong bo cam05 keo dai qua f9
+sequence_03,6,2,cam01,P3,Xac nhan co yaw_flip track 2 f6-9 tai frame bat dau f6,Heading cuboid track 2 lat nguoc 180 deg (-180 -> 0 deg) tai f6 trong khi xe do dung yen; xac nhan co dung (LBL)
+sequence_03,10,2,cam01,P3,Xac nhan ket thuc doan yaw_flip track 2 tai frame 10,Heading cuboid track 2 quay lai -180 deg tai f10; xac nhan chinh xac khoang loi f6-9 (LBL)
+sequence_03,12,4,cam01,P3,Xac nhan co implied_speed 84 m/s track 4 f11-12 (phan biet ID swap vs bad box),Tai f12 track 4 nhay 8.45 m sang om khit xe tai (31.48; 5.32) (vi tri cu cua track 6); xac nhan ID swap (LBL)
+sequence_03,12,6,cam01,P3,Xac nhan co implied_speed 84 m/s track 6 f11-12 co doi ID nguoc voi track 4,Tai f12 track 6 nhay 8.44 m sang om khit xe tai (23.09; 5.30) (vi tri cu cua track 4); xac nhan cap ID swap 4<->6 (LBL)
+sequence_04,5,5,cam01,P5,Xac nhan co size_plausible track 5 f0-19 (l=9.50 m) xem la xe tai hay box sai,Cum diem LiDAR va anh cam01 cho thay xe con dai ~4.77 m (det 108 px vs proj 156 px); cuboid ve gap doi chieu dai; xac nhan co dung (LBL)
+sequence_04,5,5,cam05,P3,Doi chieu size_plausible track 5 tren cam05 de loai tru nghi ngo lech calib,Tren cam05 box cung dai qua than xe (proj 156 px vs det 111 px; lech tam 8.0 px do box dai) trong khi cac xe khac khop ~2 px; loi LBL
+sequence_04,6,90,cam01,P3,Xac nhan co no_support track 90 f4-11 (< 10 pts) tai cam01,0 diem LiDAR ben trong cuboid (22.0; -9.0) va khong co xe tai vung chieu cam01 (cach det gan nhat 157 px); xac nhan box ma (LBL/MDL)
+sequence_04,8,90,cam05,P3,Xac nhan lai box ma track 90 tai f8 tren goc nhin thu hai cam05,0 diem LiDAR trong cuboid va khong co xe tai vung chieu cam05 (cach det gan nhat 149 px); xac nhan box ma f4-11 (LBL/MDL)
