@@ -14,7 +14,9 @@
   - `moving_speed_ms: 1.0` — 24/24 xe đỗ có tốc độ trung vị ≤ 0,75 m/s (cao nhất `seq04 track 3 = 0,75 m/s`) và 16/16 xe chạy ≥ 6,77 m/s (thấp nhất `seq01 track 9 = 6,77 m/s`), nên 1,0 m/s tách dứt khoát hai nhóm.
   - `moving_px: 6.0` — 38/40 track có `median_residual_px` ≤ 4,8 px; ngưỡng 6,0 px tách phần đuôi (`seq03 track 10 = 6,6 px`, `seq04 track 5 = 8,5 px`).
   - `size_cv: 0.05` (40/41 track ≤ 0,021; tách riêng `seq01 track 3 = 0,1111`), `yaw_jump_deg: 120` (40/41 track = 0,0°; tách riêng `seq03 track 2 = 180,0°`), `no_support_frames: 3` (40/41 track đủ 20 frame; tách riêng `seq04 track 90` chỉ có 8 frame và thiếu residual), giữ nguyên `calib_deg: 0.5` theo tiêu chí lô.
-- **Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao):** `[Chờ cập nhật sau T3]` — Sẽ bổ sung dòng cờ cụ thể sau khi nhóm mở ảnh xác nhận T3 và ghi vào `ket-qua/audit_log.csv` (hiện tại ở bước làm quen T1 đã đối chiếu `sequence_01` frame 0: xe đỗ `track 4` lệch 1,3–2,9 px và xe chạy `track 8` lệch 0,3–1,2 px trên cả 3 cam01/cam03/cam05 — ba nhân chứng đồng thuận).
+- **Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao):**
+  - `sequence_01 / frame 8 / track 4 / cam03` (cờ `calib_step`, `cam03`, f8–19): **cờ đúng (`correct=yes`)** — xe đỗ `track 4` (`0,36 m/s`) khớp `1,2 px` ở frame 7 nhưng nhảy lên lệch `19,0 px` ngay từ frame 8 (cùng mức với xe chạy `track 7 = 23,6 px`, khớp góc xoay `0,90°` trong `calib_log.json`), xác nhận lỗi calibration (`SNS`).
+  - `sequence_04 / frame 5 / track 5 / cam01` (cờ `size_plausible`, `l=9,50 m`): **cờ đúng (`correct=yes`)** — cụm điểm LiDAR và ảnh `cam01` cho thấy đây là xe con dài `4,77 m` (detection rộng `108 px`), nhưng cuboid bị kéo dài gấp đôi `9,50 m` (hình chiếu rộng `156 px`), xác nhận lỗi gán nhãn kích thước (`LBL`).
 - **Một lần đổi ý khi thấy số liệu mới:** Khi xem `track_health_04.csv`, `track 5` (xe đỗ, tốc độ 0,46 m/s) có `median_residual_px = 8,5 px` — ban đầu dễ nghi lệch calibration vì gần mức 0,5° (≈ 9 px ở tâm ảnh). Tuy nhiên khi đối chiếu cột `l_mean = 9,50 m` (vượt xa dải xe con 3,0–6,0 m) và cờ `size_plausible` trong `ket-qua/flags_04.csv`, trong khi các xe đỗ khác của `sequence_04` (`track 1–4, 6`) chỉ lệch 1,7–4,1 px, tôi đổi hướng đánh giá sang lỗi kích thước cuboid (`LBL`) kéo lệch tâm hình chiếu thay vì vội quy kết lỗi calibration của camera.
 - **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:** So sánh đồng thời độ lệch hình chiếu (px) của **xe đỗ** (`speed_ms ≤ 1,0 m/s`) và **xe chạy** (`speed_ms > 1,0 m/s`) trên cùng camera và cùng khoảng frame:
   - **Lệch calibration (`calib_step`, mã `SNS`):** không phụ thuộc tốc độ — cả xe đỗ lẫn xe chạy đều lệch cùng hướng, cùng độ lớn (≥ 0,5° ≈ 9 px tại tâm ảnh với `fx = fy = 1000 px`), thường xuất hiện dạng bước nhảy từ một frame rồi giữ nguyên.
@@ -25,7 +27,8 @@
 - Các dòng đã ghi / phụ trách trong `ket-qua/` và `report/team/`:
   - Kiểm mốc `team` trên `TEAM.md` và mốc `thresholds` trên `ket-qua/thresholds.yaml` + `ket-qua/track_health_01..04.csv` bằng `python -m labkit --checkpoint`.
   - Tổng hợp `report/team/group_report.md` (đang cập nhật theo tiến độ nhóm).
-  - `[Chờ cập nhật sau T3–T5]` Kiểm mốc `flags`, tạo/push tag `lock-d27`, đối chiếu `ket-qua/audit_log.csv` / `ket-qua/check_report.md` / `ket-qua/flags_holdout.csv` / `ket-qua/qc6.csv` / `ket-qua/decision.md`, hoàn thiện 5 slide `ket-qua/present.pdf` và kiểm mốc `submit`.
+  - Kiểm mốc `flags` trên `ket-qua/flags_01..04.csv`, `ket-qua/audit_log.csv` (trực tiếp xác nhận 2 lượt `reviewer=P5`: `seq01 f8 t4 cam03`, `seq04 f5 t5 cam01`) và `ket-qua/check_report.md`.
+  - `[Chờ cập nhật sau T4–T5]` Tạo/push tag `lock-d27`, kiểm mốc `holdout` (`ket-qua/flags_holdout.csv`), đối chiếu `ket-qua/qc6.csv` / `ket-qua/decision.md`, hoàn thiện 5 slide `ket-qua/present.pdf` và kiểm mốc `submit`.
 
 ## 4. Exit ticket (3 câu)
 

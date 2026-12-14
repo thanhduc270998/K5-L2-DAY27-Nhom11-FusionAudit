@@ -16,8 +16,8 @@
   - `yaw_jump_deg: 120` (40/41 track = 0,0°; tách `seq03 track 2 = 180,0°`)
   - `v_max_car_ms: 50` (16/16 xe chạy 6,77–13,36 m/s)
   - `no_support_frames: 3` (40/41 track đủ 20 frame; tách `seq04 track 90` chỉ 8 frame)
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md` (8/8 cờ đúng trên `sequence_01..04`; `sequence_02` sạch 0 cờ; đã tách rõ `calib_step` trên `seq01 cam03 f8–19` và `moving_only` trên `seq03 cam05`)
+- Quỹ lượt mở ảnh đã dùng: `18 / 30` lượt ở T3 (còn `12` lượt cho hold-out `sequence_05`; chi tiết trong `ket-qua/audit_log.csv`)
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
