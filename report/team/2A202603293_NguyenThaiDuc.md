@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Thái Đức
 - MSSV: 2A202603293
-- Email: Theduckyman124
+- Email: 26ai.ducnt7@vinuni.edu.vn (GitHub: `Theduckyman124`)
 - Bí danh & vai trò trong nhóm: P1 · Trưởng phân tích (đọc phân bố track từ `track_health_01..04.csv`, đề xuất ngưỡng và ghi `# lý do:` vào `ket-qua/thresholds.yaml`, rà ngưỡng trước `lock-d27`, kiểm soát giữ nguyên ngưỡng trên hold-out `sequence_05` và đối chiếu bằng chứng cho `qc6.csv`/`decision.md`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể

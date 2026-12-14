@@ -4,20 +4,20 @@
 
 - Tên nhóm (mã nhóm): Nhom11
 - Lớp / Level: L2
-- Nhánh thực hiện: main
+- Nhánh thực hiện: A
 - Repo nhóm: `https://github.com/thanhduc270998/K5-L2-DAY27-Nhom11-FusionAudit.git`
 
 ## Thành viên
 
 Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
-| STT | Họ tên              | MSSV        | Email          | Bí danh | Vai trò chính                                                                                            |
-| --: | ------------------- | ----------- | -------------- | ------- | -------------------------------------------------------------------------------------------------------- |
-|   1 | Nguyễn Thái Đức     | 2A202603293 | Theduckyman124 | P1      | Trưởng phân tích: đọc phân bố track, đề xuất ngưỡng và ghi lý do; cùng nhóm chốt `thresholds.yaml`       |
-|   2 | Nguyễn Phương Nga   | 2A202603335 | Russia-phanng  | P2      | Trưởng công cụ: chạy `labkit` và `fusion_checks_l2.py`, quản lý đầu ra health/flags, kiểm tên và cột tệp |
-|   3 | Trương Thành Đức    | 2A202603034 | thanhduc270998 | P3      | Trưởng xác nhận: điều phối lượt CVAT, ghi `audit_log.csv`, theo dõi ngân sách mở ảnh                     |
-|   4 | Trần Trọng Hoàng Vũ | 2A202603261 | hoangvu2004    | P4      | Trưởng QC: tổng hợp bằng chứng, điền `qc6.csv` và `decision.md`, kiểm nguyên nhân và điều kiện           |
-|   5 | Phạm Đức Việt       | 2A202603265 | phamducviet19  | P5      | Điều phối/báo cáo: giữ giờ và mốc khóa, kiểm bàn giao, hoàn thiện báo cáo nhóm và điều phối 5 slide      |
+| STT | Họ tên              | MSSV        | Email                      | Bí danh | Vai trò chính                                                                                            |
+| --: | ------------------- | ----------- | -------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
+|   1 | Nguyễn Thái Đức     | 2A202603293 | 26ai.ducnt7@vinuni.edu.vn  | P1      | Trưởng phân tích: đọc phân bố track, đề xuất ngưỡng và ghi lý do; cùng nhóm chốt `thresholds.yaml`       |
+|   2 | Nguyễn Phương Nga   | 2A202603335 | 26ai.nganp@vinuni.edu.vn   | P2      | Trưởng công cụ: chạy `labkit` và `fusion_checks_l2.py`, quản lý đầu ra health/flags, kiểm tên và cột tệp |
+|   3 | Trương Thành Đức    | 2A202603034 | 26ai.ductt2@vinuni.edu.vn  | P3      | Trưởng xác nhận: điều phối lượt CVAT, ghi `audit_log.csv`, theo dõi ngân sách mở ảnh                     |
+|   4 | Trần Trọng Hoàng Vũ | 2A202603261 | 26ai.vutth@vinuni.edu.vn   | P4      | Trưởng QC: tổng hợp bằng chứng, điền `qc6.csv` và `decision.md`, kiểm nguyên nhân và điều kiện           |
+|   5 | Phạm Đức Việt       | 2A202603265 | 26ai.vietpd@vinuni.edu.vn  | P5      | Điều phối/báo cáo: giữ giờ và mốc khóa, kiểm bàn giao, hoàn thiện báo cáo nhóm và điều phối 5 slide      |
 
 ## Phân công theo chặng
 

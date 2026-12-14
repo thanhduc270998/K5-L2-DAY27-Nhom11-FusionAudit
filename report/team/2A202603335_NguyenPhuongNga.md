@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Phương Nga
 - MSSV: 2A202603335
-- Email / GitHub: `Russia-phanng`
+- Email: 26ai.nganp@vinuni.edu.vn (GitHub: `Russia-phanng`)
 - Bí danh & vai trò trong nhóm: P2 — Trưởng công cụ (chạy `labkit` và `scripts/fusion_checks_l2.py`, quản lý các tệp đầu ra `track_health_01..04.csv` và `flags_01..04.csv`, điền `checked`/`correct` theo kết quả xác nhận của P3, kiểm chuẩn tên và cấu trúc cột CSV, và chạy `sequence_05` đúng một lần sau tag `lock-d27`)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
