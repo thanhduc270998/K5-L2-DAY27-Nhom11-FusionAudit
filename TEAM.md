@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
+- Tên nhóm (mã nhóm): 11
+- Lớp / Level: L2
 - Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Repo nhóm: https://github.com/thanhduc270998/K5-L2-DAY27-Nhom11-FusionAudit
 
 ## Thành viên
 
