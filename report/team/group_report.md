@@ -2,13 +2,20 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
+- Tên nhóm: Nhom11 (Lớp / Level: L2)
+- Nhánh thực hiện: A
 - Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
+- Bảng ngưỡng đã khóa tại tag `lock-d27` (chi tiết lý do từ `ket-qua/track_health_01..04.csv` xem `ket-qua/thresholds.yaml`):
+  - `calib_deg: 0.5` (tiêu chí lô, không đổi), `calib_min_frames: 3`
+  - `moving_px: 6.0` (38/40 track ≤ 4,8 px; tách đuôi `seq03 track 10 = 6,6 px`, `seq04 track 5 = 8,5 px`)
+  - `moving_speed_ms: 1.0` (24/24 xe đỗ ≤ 0,75 m/s; 16/16 xe chạy ≥ 6,77 m/s)
+  - `size_cv: 0.05` (40/41 track ≤ 0,021; tách `seq01 track 3 = 0,1111`)
+  - `yaw_jump_deg: 120` (40/41 track = 0,0°; tách `seq03 track 2 = 180,0°`)
+  - `v_max_car_ms: 50` (16/16 xe chạy 6,77–13,36 m/s)
+  - `no_support_frames: 3` (40/41 track đủ 20 frame; tách `seq04 track 90` chỉ 8 frame)
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
 - Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
 
