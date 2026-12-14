@@ -17,6 +17,7 @@
 - **Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao):**
   - `sequence_01 / frame 8 / track 4 / cam03` (cờ `calib_step`, `cam03`, f8–19): **cờ đúng (`correct=yes`)** — xe đỗ `track 4` (`0,36 m/s`) khớp `1,2 px` ở frame 7 nhưng nhảy lên lệch `19,0 px` ngay từ frame 8 (cùng mức với xe chạy `track 7 = 23,6 px`, khớp góc xoay `0,90°` trong `calib_log.json`), xác nhận lỗi calibration (`SNS`).
   - `sequence_04 / frame 5 / track 5 / cam01` (cờ `size_plausible`, `l=9,50 m`): **cờ đúng (`correct=yes`)** — cụm điểm LiDAR và ảnh `cam01` cho thấy đây là xe con dài `4,77 m` (detection rộng `108 px`), nhưng cuboid bị kéo dài gấp đôi `9,50 m` (hình chiếu rộng `156 px`), xác nhận lỗi gán nhãn kích thước (`LBL`).
+  - `sequence_05 / frame 12 / track 4 / cam01` & `sequence_05 / frame 15 / track 3 & 8 / cam05` (hold-out T4): **3/3 cờ đúng (`correct=yes`)** — `cam01` nhảy lệch cả xe đỗ (`14,6 px`) lẫn xe chạy (`10,9 px`) từ f12 (`SNS`, xoay `0,70°`), và `track 3 ↔ track 8` hoán đổi ID tại f15 (`95 m/s` & `91 m/s`, `LBL`).
 - **Một lần đổi ý khi thấy số liệu mới:** Khi xem `track_health_04.csv`, `track 5` (xe đỗ, tốc độ 0,46 m/s) có `median_residual_px = 8,5 px` — ban đầu dễ nghi lệch calibration vì gần mức 0,5° (≈ 9 px ở tâm ảnh). Tuy nhiên khi đối chiếu cột `l_mean = 9,50 m` (vượt xa dải xe con 3,0–6,0 m) và cờ `size_plausible` trong `ket-qua/flags_04.csv`, trong khi các xe đỗ khác của `sequence_04` (`track 1–4, 6`) chỉ lệch 1,7–4,1 px, tôi đổi hướng đánh giá sang lỗi kích thước cuboid (`LBL`) kéo lệch tâm hình chiếu thay vì vội quy kết lỗi calibration của camera.
 - **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:** So sánh đồng thời độ lệch hình chiếu (px) của **xe đỗ** (`speed_ms ≤ 1,0 m/s`) và **xe chạy** (`speed_ms > 1,0 m/s`) trên cùng camera và cùng khoảng frame:
   - **Lệch calibration (`calib_step`, mã `SNS`):** không phụ thuộc tốc độ — cả xe đỗ lẫn xe chạy đều lệch cùng hướng, cùng độ lớn (≥ 0,5° ≈ 9 px tại tâm ảnh với `fx = fy = 1000 px`), thường xuất hiện dạng bước nhảy từ một frame rồi giữ nguyên.
@@ -27,8 +28,9 @@
 - Các dòng đã ghi / phụ trách trong `ket-qua/` và `report/team/`:
   - Kiểm mốc `team` trên `TEAM.md` và mốc `thresholds` trên `ket-qua/thresholds.yaml` + `ket-qua/track_health_01..04.csv` bằng `python -m labkit --checkpoint`.
   - Tổng hợp `report/team/group_report.md` (đang cập nhật theo tiến độ nhóm).
-  - Kiểm mốc `flags` trên `ket-qua/flags_01..04.csv`, `ket-qua/audit_log.csv` (trực tiếp xác nhận 2 lượt `reviewer=P5`: `seq01 f8 t4 cam03`, `seq04 f5 t5 cam01`) và `ket-qua/check_report.md`.
-  - `[Chờ cập nhật sau T4–T5]` Tạo/push tag `lock-d27`, kiểm mốc `holdout` (`ket-qua/flags_holdout.csv`), đối chiếu `ket-qua/qc6.csv` / `ket-qua/decision.md`, hoàn thiện 5 slide `ket-qua/present.pdf` và kiểm mốc `submit`.
+  - Kiểm mốc `flags` trên `ket-qua/flags_01..04.csv`, `ket-qua/audit_log.csv` (trực tiếp xác nhận 2 lượt T3 `seq01 f8 t4 cam03`, `seq04 f5 t5 cam01` và 5 lượt hold-out T4 `seq05 f11/f12 t4/t7 cam01`, `f15 t3/t8 cam05`) và `ket-qua/check_report.md`.
+  - Quản lý mốc khóa tag `lock-d27` (commit `6f13e64`), đóng gói và đẩy task `D27-NHOM11-seq05` lên CVAT, cập nhật `ket-qua/flags_holdout.csv` (3/3 đúng) và kiểm đạt mốc `python -m labkit --checkpoint holdout`.
+  - Hoàn thiện báo cáo nhóm `report/team/group_report.md` và bộ 5 slide thuyết trình `ket-qua/present.pdf` (chỉ dùng bảng/biểu đồ/số liệu, không dán ảnh dữ liệu).
 
 ## 4. Exit ticket (3 câu)
 
