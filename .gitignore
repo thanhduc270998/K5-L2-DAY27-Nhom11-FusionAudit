@@ -19,7 +19,7 @@ coach_*
 !ket-qua/tinh-nang/*.json
 .cvat-*credentials*
 __pycache__/
-.venv/
+venv
 
 # Public PandaSet CVAT captures for the README (no VinFast data)
 !docs/images/cvat/mot-frame-cvat-3d.png

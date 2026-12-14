@@ -2,33 +2,33 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): Nhom11
+- Lớp / Level: L2
+- Nhánh thực hiện: main
+- Repo nhóm: `https://github.com/thanhduc270998/K5-L2-DAY27-Nhom11-FusionAudit.git`
 
 ## Thành viên
 
 Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
-| STT | Họ tên | MSSV | Email | Bí danh | Vai trò chính |
-| --: | ------ | ---- | --------- | ------- | ------------- |
-|   1 | Nguyễn Thái Đức | 2A202603293 | Theduckyman124 | P1 | Trưởng phân tích: đọc phân bố track, đề xuất ngưỡng và ghi lý do; cùng nhóm chốt `thresholds.yaml` |
-|   2 | Nguyễn Phương Nga | 2A202603335 | Russia-phanng | P2 | Trưởng công cụ: chạy `labkit` và `fusion_checks_l2.py`, quản lý đầu ra health/flags, kiểm tên và cột tệp |
-|   3 | Trương Thành Đức | 2A202603034 | thanhduc270998 | P3 | Trưởng xác nhận: điều phối lượt CVAT, ghi `audit_log.csv`, theo dõi ngân sách mở ảnh |
-|   4 | Trần Trọng Hoàng Vũ | 2A202603261 | hoangvu2004 | P4 | Trưởng QC: tổng hợp bằng chứng, điền `qc6.csv` và `decision.md`, kiểm nguyên nhân và điều kiện |
-|   5 | Phạm Đức Việt | 2A202603265 | phamducviet19 | P5 | Điều phối/báo cáo: giữ giờ và mốc khóa, kiểm bàn giao, hoàn thiện báo cáo nhóm và điều phối 5 slide |
+| STT | Họ tên              | MSSV        | Email          | Bí danh | Vai trò chính                                                                                            |
+| --: | ------------------- | ----------- | -------------- | ------- | -------------------------------------------------------------------------------------------------------- |
+|   1 | Nguyễn Thái Đức     | 2A202603293 | Theduckyman124 | P1      | Trưởng phân tích: đọc phân bố track, đề xuất ngưỡng và ghi lý do; cùng nhóm chốt `thresholds.yaml`       |
+|   2 | Nguyễn Phương Nga   | 2A202603335 | Russia-phanng  | P2      | Trưởng công cụ: chạy `labkit` và `fusion_checks_l2.py`, quản lý đầu ra health/flags, kiểm tên và cột tệp |
+|   3 | Trương Thành Đức    | 2A202603034 | thanhduc270998 | P3      | Trưởng xác nhận: điều phối lượt CVAT, ghi `audit_log.csv`, theo dõi ngân sách mở ảnh                     |
+|   4 | Trần Trọng Hoàng Vũ | 2A202603261 | hoangvu2004    | P4      | Trưởng QC: tổng hợp bằng chứng, điền `qc6.csv` và `decision.md`, kiểm nguyên nhân và điều kiện           |
+|   5 | Phạm Đức Việt       | 2A202603265 | phamducviet19  | P5      | Điều phối/báo cáo: giữ giờ và mốc khóa, kiểm bàn giao, hoàn thiện báo cáo nhóm và điều phối 5 slide      |
 
 ## Phân công theo chặng
 
-| Chặng | Người phụ trách | Người phối hợp | Đầu ra và bàn giao |
-| --- | --- | --- | --- |
-| T1 · Chuẩn bị, ba nhân chứng | P5 điều phối; P3 ghi nhận quan sát | Cả nhóm | Điền thành viên và quan sát frame 0 vào `TEAM.md`; P5 kiểm checkpoint `team` |
-| T2 · Sức khỏe track, chọn ngưỡng | P2 chạy health; P1 phân tích và đề xuất ngưỡng | P3, P4 rà các dấu hiệu bất thường | `track_health_01..04.csv`, `thresholds.yaml` có lý do; cả nhóm thống nhất trước T3 |
-| T3 · Chạy kiểm tra, xác nhận cờ | P2 chạy và quản lý flags; P3 chọn lượt, mở CVAT và ghi nhật ký | P1 rà ngưỡng; P4 ghi số liệu/bằng chứng QC; P5 giữ giờ | `flags_01..04.csv`, `audit_log.csv`, `check_report.md`; P5 kiểm checkpoint và nhắc khóa `lock-d27` ở phút 80 |
-| T4 · Hold-out | P2 chạy `sequence_05` đúng một lần bằng ngưỡng đã khóa | P1 rà việc giữ nguyên ngưỡng; P3 ghi lượt xác nhận nếu có; P5 ghi nhận bàn giao | `flags_holdout.csv`; không chỉnh ngưỡng sau khi xem hold-out |
-| T5 · Quyết định, báo cáo | P4 chủ trì `qc6.csv` và `decision.md`; P5 chủ trì báo cáo nhóm | P1 đối chiếu ngưỡng/bằng chứng; P2 kiểm tệp; P3 đối chiếu nhật ký; từng người tự viết báo cáo cá nhân | Hồ sơ T5 đầy đủ; P5 kiểm checkpoint `submit` |
-| T6 · Trình bày | P5 điều phối slide và thời gian; mỗi người trình bày phần mình phụ trách | Cả nhóm | 5 slide: ngưỡng, cờ đúng/sai, calib-vs-sync, hold-out, quyết định/điều kiện |
+| Chặng                            | Người phụ trách                                                          | Người phối hợp                                                                                        | Đầu ra và bàn giao                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| T1 · Chuẩn bị, ba nhân chứng     | P5 điều phối; P3 ghi nhận quan sát                                       | Cả nhóm                                                                                               | Điền thành viên và quan sát frame 0 vào `TEAM.md`; P5 kiểm checkpoint `team`                                 |
+| T2 · Sức khỏe track, chọn ngưỡng | P2 chạy health; P1 phân tích và đề xuất ngưỡng                           | P3, P4 rà các dấu hiệu bất thường                                                                     | `track_health_01..04.csv`, `thresholds.yaml` có lý do; cả nhóm thống nhất trước T3                           |
+| T3 · Chạy kiểm tra, xác nhận cờ  | P2 chạy và quản lý flags; P3 chọn lượt, mở CVAT và ghi nhật ký           | P1 rà ngưỡng; P4 ghi số liệu/bằng chứng QC; P5 giữ giờ                                                | `flags_01..04.csv`, `audit_log.csv`, `check_report.md`; P5 kiểm checkpoint và nhắc khóa `lock-d27` ở phút 80 |
+| T4 · Hold-out                    | P2 chạy `sequence_05` đúng một lần bằng ngưỡng đã khóa                   | P1 rà việc giữ nguyên ngưỡng; P3 ghi lượt xác nhận nếu có; P5 ghi nhận bàn giao                       | `flags_holdout.csv`; không chỉnh ngưỡng sau khi xem hold-out                                                 |
+| T5 · Quyết định, báo cáo         | P4 chủ trì `qc6.csv` và `decision.md`; P5 chủ trì báo cáo nhóm           | P1 đối chiếu ngưỡng/bằng chứng; P2 kiểm tệp; P3 đối chiếu nhật ký; từng người tự viết báo cáo cá nhân | Hồ sơ T5 đầy đủ; P5 kiểm checkpoint `submit`                                                                 |
+| T6 · Trình bày                   | P5 điều phối slide và thời gian; mỗi người trình bày phần mình phụ trách | Cả nhóm                                                                                               | 5 slide: ngưỡng, cờ đúng/sai, calib-vs-sync, hold-out, quyết định/điều kiện                                  |
 
 ### Quy tắc phối hợp
 
