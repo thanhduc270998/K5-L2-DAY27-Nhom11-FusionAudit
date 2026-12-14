@@ -4,35 +4,38 @@
 
 - Họ tên: Trương Thành Đức
 - MSSV: 2A202603034
-- Email: thanhduc270998
-- Bí danh & vai trò trong nhóm: P3 — Trưởng xác nhận (điều phối lượt mở ảnh CVAT, phụ trách `sequence_03`, ghi `ket-qua/audit_log.csv`, giữ quỹ 30 lượt mở ảnh)
+- Email / GitHub: `26ai.ductt2@vinuni.edu.vn`
+- Bí danh & vai trò trong nhóm: P3 — Trưởng xác nhận (ghi nhận quan sát T1, điều phối lượt mở CVAT, là người duy nhất quản lý và cập nhật `ket-qua/audit_log.csv`, theo dõi ngân sách 30 lượt mở ảnh)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Ngưỡng đã đề xuất và con số làm căn cứ:
-  - Đề xuất giữ `moving_px: 6.0` dựa trên phân bố toàn bộ 4 sequence thực hành: trên 11 camera sạch, hiệu trung vị độ lệch `moving − static` đạt tối đa 4,5 px (bách phân vị 95% là 2,8 px), trong khi `sequence_03 / cam05` ở đoạn `frame 0–9` vọt lên `6,3–13,8 px` (trung vị 9,7 px).
-  - Đề xuất giữ `v_max_car_ms: 50` và `yaw_jump_deg: 120`: trong 41 track của 4 sequence, 39/41 track có tốc độ tức thời tối đa ≤ 14,1 m/s (chỉ `track 4` và `track 6` của `sequence_03` nhảy vọt lên 84,5 và 84,4 m/s tại `frame 11–12`), và 40/41 track có `max_yaw_jump_deg = 0,0°` (chỉ `track 2` của `sequence_03` nhảy 180,0° tại `frame 6–9`).
-- Một cờ đã xem trên CVAT (`seq / frame / track / camera`, đúng hay sai, vì sao):
-  - `sequence_03 / frame 3 / track 10 (đối chiếu xe đỗ track 3) / cam05` (cờ `moving_only`, `frame 0–9`): **cờ đúng**, vì trên cùng ảnh `cam05`, xe đỗ `track 3` khớp sát thân xe (đo 3,3 px; trung vị nhóm xe đỗ cả chuỗi là 2,1 px) trong khi xe đang chạy `track 10` lệch rất mạnh khỏi thân xe (đo 92,3 px; nhóm xe chạy trung vị 9,6 px) — đúng chữ ký lệch đồng bộ thời gian (`SNS`/`PRC`), không phải lệch calibration. *(Cần đối chiếu trực tiếp trên CVAT `D27-N11-seq03` và cập nhật thêm chi tiết nếu khác.)*
-- Một lần đổi ý khi thấy số liệu mới:
-  - Ban đầu khi đọc `track_health_03.csv` thấy `track 4` (`size_cv = 0,0208`) và `track 6` (`size_cv = 0,0210`) có độ biến thiên kích thước nhỏ, dễ tưởng là nhiễu nhẹ hoặc `size_drift` nhẹ; nhưng khi kiểm tra bước nhảy tốc độ (`84,5 m/s` và `84,4 m/s` đúng tại chuyển tiếp `frame 11→12`) và tọa độ/kích thước hai xe tráo đúng cho nhau (`(23,03; 5,38) ↔ (31,54; 5,33)` và `(4,42; 1,93; 1,46) ↔ (4,48; 1,85; 1,49)`), đã đổi kết luận thành lỗi **tráo ID (`ID swap`, mã `LBL`) từ frame 12–19**. Ngoài ra, trên `cam05` của `sequence_03`, luật `moving_only` chỉ báo `frame 0–9`, nhưng soi số liệu theo từng track cho thấy `track 8` ở `frame 10–15` vẫn lệch `47,9–118,5 px`, chứng tỏ lỗi đồng bộ kéo dài cả chuỗi chứ không dừng ở frame 9.
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:
-  - So sánh **đồng thời xe đỗ và xe chạy trên cùng một camera và cùng frame**: nếu **cả xe đỗ lẫn xe chạy đều lệch giống nhau** và nhảy bậc từ một frame rồi giữ nguyên thì là lệch **calibration (`SNS`)**; ngược lại nếu **xe đỗ khớp sát** còn **chỉ xe chạy bị lệch dọc theo hướng chuyển động** và lệch mạnh hơn khi xe chạy nhanh hoặc gần camera thì là lệch **đồng bộ thời gian (`SNS`/`PRC`)**.
+- **T1 & T2:** Ghi nhận quan sát ba nhân chứng tại frame 0 `sequence_01` vào `TEAM.md` (`track 4` xe đỗ lệch 1,3–2,9 px và `track 8` xe chạy lệch 0,3–1,2 px, cả ba nhân chứng đồng thuận); chạy kiểm tra sức khỏe `track_health_03.csv` và rà soát dấu hiệu bất thường cùng nhóm.
+- **Ngưỡng đã tham gia rà soát và con số làm căn cứ:**
+    - `moving_px: 6.0` và `moving_speed_ms: 1.0` — dựa trên `track_health_01..04.csv`: 24/24 xe đỗ ≤ 0,75 m/s, 16/16 xe chạy ≥ 6,77 m/s và 38/40 track có `median_residual_px` ≤ 4,8 px; ngưỡng 6,0 px tách rõ đuôi bất thường (`seq03 track 10 = 6,6 px`, `seq04 track 5 = 8,5 px`) và bắt chính xác lỗi đồng bộ `cam05` của `sequence_03` (`moving-static = 9,7 px`).
+    - `yaw_jump_deg: 120` và `v_max_car_ms: 50` — 40/41 track có `max_yaw_jump_deg = 0,0°` (tách `seq03 track 2 = 180,0°`), 16/16 xe chạy 6,77–13,36 m/s (tách cặp `ID swap` `seq03 track 4/6 = 84 m/s`).
+- **Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao):**
+    - `sequence_03 / frame 4 / track 8 / cam05` (đối chiếu cùng mốc xe đỗ `sequence_03 / frame 4 / track 3 / cam05`) cho cờ `moving_only` (`cam05`, f0–9): **cờ đúng (`correct=yes`)**. Trên cùng camera `cam05` tại frame 4, xe đỗ `track 3` khớp sát ảnh (`1,0 px`) nhưng xe chạy `track 8` (`10,60 m/s`) lệch tới `18,6 px` (và tăng lên `47,9 px` ở frame 10 khi tiến gần camera), khẳng định lỗi đồng bộ thời gian (`SNS`/`PRC`) chứ không phải lệch calibration.
+- **Một lần đổi ý khi thấy số liệu mới:**
+    - Ban đầu theo cờ `moving_only` trong `flags_03.csv`, tôi nghĩ lỗi đồng bộ trên `sequence_03 cam05` chỉ xảy ra ở đoạn `frame 0–9` rồi tự hết từ `frame 10`. Khi kiểm tra thêm lượt `sequence_03 / frame 10 / track 8 / cam05` và bảng độ lệch theo từng track, thấy `track 8` vẫn lệch `47,9 px` (tăng tới `118,5 px` ở f15) còn lý do cờ tắt sau f09 chỉ vì `track 7` và `track 9` đi ra xa > 30 m nên hình chiếu pixel thu nhỏ dưới ngưỡng 6 px. Do đó tôi cập nhật nhận định sang lỗi đồng bộ `cam05` kéo dài suốt `sequence_03` chứ không chỉ f0–9.
+- **Dấu hiệu tin nhất để phân biệt calibration và đồng bộ:**
+    - So sánh song song **xe đỗ** và **xe chạy** trên cùng một camera và cùng frame: nếu cả xe đỗ lẫn xe chạy đều lệch cùng hướng và cùng mức (như `seq01 cam03` f8–19: xe đỗ 18,7 px, xe chạy 20,5 px) là **calibration (`SNS`)**; nếu xe đỗ khớp (≤ 2 px) còn chỉ xe chạy lệch mạnh và tỷ lệ theo tốc độ/khoảng cách (như `seq03 cam05`: xe đỗ 1,9 px, xe chạy 12,5 px) là **đồng bộ thời gian (`SNS`/`PRC`)**.
 
 ## 3. Bằng chứng
 
-- Phụ trách đóng gói và đẩy task 3D `D27-N11-seq03` lên CVAT v2.85.0 (`build_cvat_task.py` + `push_cvat_labels.py create`).
-- Cập nhật quan sát T1 trong `TEAM.md` (mục `Ghi nhận T1 · Ba nhân chứng`).
-- Chạy và nộp bảng sức khỏe `ket-qua/track_health_03.csv`.
-- Điều phối và ghi nhật ký xác nhận cờ `ket-qua/audit_log.csv` (tuân thủ quỹ ≤ 30 lượt toàn nhóm, ≤ 10 lượt/sequence, ≤ 3 lượt/track) và đối chiếu kết quả xác nhận `checked`/`correct` trên `ket-qua/flags_03.csv` cùng các tệp cờ của nhóm.
-- Ghi chú kiểm chứng công cụ hỗ trợ: chỉ dùng script trên số liệu JSON/PCD để tổng hợp phân bố track và chọn ứng viên frame cần mở; mọi xác nhận hình ảnh thực hiện trực tiếp bằng mắt trên CVAT local.
+- Các tệp và dòng phụ trách trong `ket-qua/` và `TEAM.md`:
+    - `TEAM.md`: cập nhật mục Ghi nhận T1 · Ba nhân chứng (frame 0, `sequence_01`).
+    - `ket-qua/track_health_03.csv`: bảng sức khỏe track của `sequence_03`.
+    - `ket-qua/audit_log.csv`: 18 lượt xác nhận cho `sequence_01..04` (16 lượt trực tiếp `reviewer=P3`, 2 lượt `reviewer=P5`; trong ngân sách 18/30 lượt, tối đa 7 lượt/sequence và 2 lượt/track, giữ lại 12 lượt cho hold-out `sequence_05`).
+    - `ket-qua/flags_01.csv`, `ket-qua/flags_03.csv`, `ket-qua/flags_04.csv`: điền `checked=yes`, `correct=yes` cho toàn bộ 8/8 cờ đã kiểm chứng.
+    - `ket-qua/check_report.md`: bảng precision dạng `đúng/đã xem` (8/8), kiểm tra sequence sạch `sequence_02` và bảng tách calibration vs đồng bộ.
 
 ## 4. Exit ticket (3 câu)
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: Lỗi nhiều khả năng là **lệch đồng bộ thời gian (time-sync)** giữa camera và LiDAR/nhãn cuboid, vì xe đỗ có vận tốc ≈ 0 nên độ lệch thời gian Δt không làm dịch chuyển vị trí, trong khi xe đang chạy dịch chuyển một đoạn tỉ lệ với vận tốc v · Δt nên khung chiếu trượt khỏi thân xe trên ảnh. Mã nguyên nhân gốc: **`SNS`** (lệch đồng bộ timestamp cảm biến) hoặc **`PRC`** (lỗi quy trình ghép cặp đồng bộ frame/dữ liệu).
+    - Trả lời: Nhiều khả năng là **lệch đồng bộ thời gian (time-sync)** giữa ảnh camera và LiDAR/nhãn 3D, không phải lệch calibration (vì lệch calibration làm cả xe đỗ lẫn xe chạy lệch như nhau; còn khi lệch timestamp `Δt`, xe đỗ đứng yên nên vẫn khớp ảnh, chỉ xe chạy dịch chuyển thêm `v · Δt` gây lệch 10 px). Mã nguyên nhân gốc: **`SNS`** (đồng bộ cảm biến) hoặc **`PRC`** (quy trình ghép timestamp / xử lý dữ liệu).
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: Để giữ `sequence_05` đúng vai trò tập kiểm tra độc lập (**hold-out**), đo khách quan khả năng phát hiện lỗi và tỉ lệ cờ sai của bộ ngưỡng đã chọn trên dữ liệu chưa từng thấy. Nếu xem kết quả `sequence_05` rồi mới chỉnh lại ngưỡng thì sẽ gây **rò dữ liệu (data leakage) / khớp quá mức (overfitting)** vào tập kiểm tra, làm kết quả đánh giá không còn đáng tin cậy cho lô dữ liệu mới.
+    - Trả lời: `sequence_05` là tập **hold-out** để đo khách quan khả năng tổng quát hóa của bộ ngưỡng trên dữ liệu chưa nhìn thấy. Nếu xem kết quả `sequence_05` rồi mới chỉnh ngưỡng thì sẽ bị **rò rỉ dữ liệu / quá khớp (data leakage / overfitting)**, làm kết quả đánh giá không còn trung thực. Khóa ngưỡng bằng tag `lock-d27` trên Git giúp cố định bộ ngưỡng trước khi chạy hold-out.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: Hai nguyên nhân có thể là: (1) **Tráo/nhầm ID (`ID swap`, mã `LBL`)** — `track_id` nhảy từ xe này sang một chiếc xe thật khác ở cách khoảng 8 m trong 0,1 s; (2) **Box nhảy sai vị trí / nối sai track qua khoảng mất dữ liệu (`LBL` hoặc `PRC`)** — cuboid bị đặt lệch ra khoảng trống hoặc gộp nhầm hai đoạn không cùng một xe. **Một lượt mở ảnh để phân biệt:** mở ảnh camera nhìn rõ track đó tại **frame xảy ra bước nhảy** (kèm đối chiếu vị trí 3D với frame liền trước): nếu cuboid vẫn ôm khít đúng một chiếc xe thật khác có mặt trong ảnh (chỉ đổi ID sang xe kia) thì là **ID swap (`LBL`)**; nếu cuboid rơi vào khoảng trống hoặc không khớp xe thật nào thì là **box lỗi vị trí / nối sai track**.
-
+    - Trả lời:
+        - **Hai nguyên nhân có thể (`LBL`):** (1) **Hoán đổi ID (`ID swap`)**: `track_id` của xe con nhảy sang gán nhầm vào một chiếc xe khác ở cách khoảng ~8 m ở frame sau (`8 m / 0,1 s = 80 m/s`); (2) **Lỗi đặt cuboid (`bad box`)**: cuboid của chính track đó bị vẽ/nhảy lệch vị trí ra chỗ sai hoặc khoảng trống ở frame xảy ra cờ.
+        - **Một lượt mở ảnh để phân biệt:** Mở đúng **frame xảy ra bước nhảy vận tốc** của `track_id` đó trên camera thấy rõ nhất trong CVAT, nhìn cả ảnh camera và point cloud 3D: nếu cuboid mang `track_id` đó đang **ôm khít một chiếc xe khác** tại vị trí mới thì là **ID swap** (tương tự `seq03` `track 4 ↔ track 6` tại f12); nếu cuboid **nằm lệch khỏi xe thật / rơi vào khoảng trống không có cụm điểm xe** thì là **bad box**.
